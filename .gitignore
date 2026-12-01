@@ -1,7 +1,6 @@
-target/
-!.mvn/wrapper/maven-wrapper.jar
+﻿target/
 .idea/
 *.iml
 .vscode/
-.env
+.mvn/wrapper/maven-wrapper.jar
 *.log
