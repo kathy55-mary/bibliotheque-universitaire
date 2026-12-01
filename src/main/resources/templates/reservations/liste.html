@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Reservations')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="container">
+    <h1 class="h3 mb-3">Reservations</h1>
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>Lecteur</th>
+                    <th>Ouvrage</th>
+                    <th>Date reservation</th>
+                    <th>Statut</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(reservations)}">
+                    <td colspan="5" class="text-center text-muted py-4">Aucune reservation enregistree.</td>
+                </tr>
+                <tr th:each="r : ${reservations}">
+                    <td th:text="${r.lecteur.nomComplet}"></td>
+                    <td class="fw-semibold" th:text="${r.ouvrage.titre}"></td>
+                    <td th:text="${#temporals.format(r.dateReservation, 'dd/MM/yyyy HH:mm')}"></td>
+                    <td>
+                        <span th:if="${r.statut.name() == 'EN_ATTENTE'}" class="badge bg-warning text-dark">EN ATTENTE</span>
+                        <span th:if="${r.statut.name() == 'HONOREE'}" class="badge bg-success">HONOREE</span>
+                        <span th:if="${r.statut.name() == 'ANNULEE'}" class="badge bg-secondary">ANNULEE</span>
+                    </td>
+                    <td class="text-end">
+                        <div class="d-inline-flex gap-1" th:if="${r.statut.name() == 'EN_ATTENTE'}">
+                            <form sec:authorize="hasRole('BIBLIOTHECAIRE')"
+                                  th:action="@{/reservations/honorer/{id}(id=${r.id})}" method="post">
+                                <button type="submit" class="btn btn-sm btn-success">Honorer</button>
+                            </form>
+                            <form th:action="@{/reservations/annuler/{id}(id=${r.id})}" method="post"
+                                  onsubmit="return confirm('Confirmer l\'annulation de cette reservation ?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Annuler</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

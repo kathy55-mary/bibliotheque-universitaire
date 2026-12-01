@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Formulaire ouvrage')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="h4 mb-3" th:text="${ouvrageForm.id == null} ? 'Nouvel ouvrage' : 'Modifier l\'ouvrage'"></h1>
+                    <form th:action="@{/ouvrages/enregistrer}" th:object="${ouvrageForm}" method="post">
+                        <input type="hidden" th:field="*{id}">
+                        <div class="mb-3">
+                            <label class="form-label">ISBN</label>
+                            <input type="text" th:field="*{isbn}" class="form-control">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Titre</label>
+                            <input type="text" th:field="*{titre}" class="form-control">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('titre')}" th:errors="*{titre}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Auteur</label>
+                            <input type="text" th:field="*{auteur}" class="form-control">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('auteur')}" th:errors="*{auteur}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Categorie</label>
+                            <input type="text" th:field="*{categorie}" class="form-control">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('categorie')}" th:errors="*{categorie}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nombre d'exemplaires</label>
+                            <input type="number" min="1" th:field="*{nombreExemplaires}" class="form-control">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('nombreExemplaires')}" th:errors="*{nombreExemplaires}"></div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">Enregistrer</button>
+                            <a th:href="@{/ouvrages}" class="btn btn-outline-secondary">Annuler</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

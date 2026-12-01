@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Penalites de retard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="container">
+    <h1 class="h3 mb-3">Penalites de retard</h1>
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>Lecteur</th>
+                    <th>Ouvrage</th>
+                    <th>Jours de retard</th>
+                    <th>Montant</th>
+                    <th>Date creation</th>
+                    <th>Statut</th>
+                    <th class="text-end" sec:authorize="hasRole('BIBLIOTHECAIRE')">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(penalites)}">
+                    <td colspan="7" class="text-center text-muted py-4">Aucune penalite enregistree.</td>
+                </tr>
+                <tr th:each="p : ${penalites}">
+                    <td th:text="${p.lecteur.nomComplet}"></td>
+                    <td th:text="${p.emprunt.exemplaire.ouvrage.titre}"></td>
+                    <td th:text="${p.joursRetard} + ' j'"></td>
+                    <td class="fw-bold" th:text="${p.montant} + ' FCFA'"></td>
+                    <td th:text="${#temporals.format(p.dateCreation, 'dd/MM/yyyy')}"></td>
+                    <td>
+                        <span th:if="${p.statut.name() == 'IMPAYEE'}" class="badge bg-danger">IMPAYEE</span>
+                        <span th:if="${p.statut.name() == 'PAYEE'}" class="badge bg-success">PAYEE</span>
+                    </td>
+                    <td class="text-end" sec:authorize="hasRole('BIBLIOTHECAIRE')">
+                        <form th:if="${p.statut.name() == 'IMPAYEE'}"
+                              th:action="@{/penalites/payer/{id}(id=${p.id})}" method="post"
+                              onsubmit="return confirm('Confirmer le paiement de cette penalite ?');">
+                            <button type="submit" class="btn btn-sm btn-success">Marquer payee</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

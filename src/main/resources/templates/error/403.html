@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Acces refuse')}"></head>
+<body class="bg-light">
+<div class="container py-5 text-center">
+    <div class="card border-0 shadow-sm mx-auto" style="max-width: 520px;">
+        <div class="card-body p-4">
+            <h1 class="display-5 text-danger fw-bold">403</h1>
+            <h2 class="h5 mb-3">Acces refuse</h2>
+            <p class="text-muted">Vous ne disposez pas des droits necessaires pour acceder a cette page.</p>
+            <a th:href="@{/dashboard}" class="btn btn-primary">Retour au tableau de bord</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

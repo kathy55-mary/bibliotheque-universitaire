@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Parametres')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="h4 mb-3">Parametres de la bibliotheque</h1>
+                    <form th:action="@{/admin/parametres}" th:object="${parametreForm}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Duree de pret (jours)</label>
+                            <input type="number" min="1" th:field="*{dureePretJours}" class="form-control">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('dureePretJours')}" th:errors="*{dureePretJours}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Maximum d'emprunts simultanes</label>
+                            <input type="number" min="1" th:field="*{maxEmpruntsSimultanes}" class="form-control">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('maxEmpruntsSimultanes')}" th:errors="*{maxEmpruntsSimultanes}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Montant penalite par jour de retard (FCFA)</label>
+                            <input type="number" min="0" th:field="*{montantPenaliteParJour}" class="form-control">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('montantPenaliteParJour')}" th:errors="*{montantPenaliteParJour}"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enregistrer les parametres</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nouvel emprunt')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="h4 mb-3">Enregistrer un nouvel emprunt</h1>
+                    <form th:action="@{/emprunts/enregistrer}" th:object="${empruntForm}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Lecteur</label>
+                            <select th:field="*{lecteurId}" class="form-select">
+                                <option value="">Selectionner un lecteur</option>
+                                <option th:each="l : ${lecteurs}" th:value="${l.id}"
+                                        th:text="${l.numeroCarte + ' - ' + l.nomComplet}"></option>
+                            </select>
+                            <div class="text-danger small" th:if="${#fields.hasErrors('lecteurId')}" th:errors="*{lecteurId}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Ouvrage</label>
+                            <select th:field="*{ouvrageId}" class="form-select">
+                                <option value="">Selectionner un ouvrage</option>
+                                <option th:each="o : ${ouvrages}" th:value="${o.id}"
+                                        th:text="${o.titre + ' (' + o.nombreDisponibles + ' dispo)'}"></option>
+                            </select>
+                            <div class="text-danger small" th:if="${#fields.hasErrors('ouvrageId')}" th:errors="*{ouvrageId}"></div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">Valider l'emprunt</button>
+                            <a th:href="@{/emprunts}" class="btn btn-outline-secondary">Annuler</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

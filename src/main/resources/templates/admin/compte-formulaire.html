@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Formulaire compte')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="h4 mb-3" th:text="${utilisateurForm.id == null} ? 'Nouveau compte' : 'Modifier le compte'"></h1>
+                    <form th:action="@{/admin/comptes/enregistrer}" th:object="${utilisateurForm}" method="post">
+                        <input type="hidden" th:field="*{id}">
+                        <div class="mb-3">
+                            <label class="form-label">Nom d'utilisateur</label>
+                            <input type="text" th:field="*{username}" th:readonly="${utilisateurForm.id != null}" class="form-control">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nom complet</label>
+                            <input type="text" th:field="*{nomComplet}" class="form-control">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('nomComplet')}" th:errors="*{nomComplet}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Role</label>
+                            <select th:field="*{role}" class="form-select">
+                                <option th:each="r : ${roles}" th:value="${r}" th:text="${r}"></option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mot de passe</label>
+                            <input type="password" th:field="*{motDePasse}" class="form-control"
+                                   th:placeholder="${utilisateurForm.id != null} ? 'Laisser vide pour ne pas modifier' : 'Minimum 6 caracteres'">
+                        </div>
+                        <div class="form-check mb-3">
+                            <input type="checkbox" th:field="*{actif}" class="form-check-input" id="actifCheck">
+                            <label class="form-check-label" for="actifCheck">Compte actif</label>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">Enregistrer</button>
+                            <a th:href="@{/admin/comptes}" class="btn btn-outline-secondary">Annuler</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>
